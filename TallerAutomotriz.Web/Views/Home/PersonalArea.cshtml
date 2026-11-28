@@ -1,0 +1,62 @@
+@{
+    ViewData["Title"] = "Área Personal";
+    var userName = ViewData["UserName"] as string ?? "Usuario";
+    var userEmail = ViewData["UserEmail"] as string ?? "";
+    var isAdmin = ViewData["IsAdmin"] is bool adminFlag && adminFlag;
+}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
+    <div>
+        <h2 class="fw-bold mb-1">Área Personal del Taller</h2>
+        <p class="text-muted mb-0">Bienvenido/a, <strong>@userName</strong> (@userEmail)</p>
+    </div>
+    <span class="badge fs-6 @(isAdmin ? "bg-warning text-dark" : "bg-primary")">
+        Rol activo: @(isAdmin ? "Administrador" : "Cliente")
+    </span>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-body">
+                <h5 class="card-title fw-bold">Estado de tu sesión autenticada</h5>
+                <p class="text-muted small">
+                    Has accedido a una ruta protegida en el servidor mediante <code>[Authorize]</code>.
+                    Tu sesión se mantiene entre pestañas del mismo perfil del navegador y está aislada
+                    de ventanas de incógnito.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <a class="btn btn-primary btn-sm" asp-controller="Profile" asp-action="Index">
+                        Ver perfil y cambiar contraseña
+                    </a>
+                    @if (isAdmin)
+                    {
+                        <a class="btn btn-warning btn-sm fw-semibold" asp-controller="AdminUsers" asp-action="Index">
+                            Ir al Panel Administrativo
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-body">
+                <h5 class="card-title fw-bold">Permisos según tu rol</h5>
+                <ul class="small text-muted mb-0 vstack gap-2">
+                    <li>&#10003; Acceder al área personal del taller automotriz.</li>
+                    <li>&#10003; Consultar datos propios y cambiar contraseña actual.</li>
+                    @if (isAdmin)
+                    {
+                        <li class="text-success fw-semibold">&#10003; Listar usuarios, cambiar roles y habilitar/deshabilitar cuentas.</li>
+                    }
+                    else
+                    {
+                        <li class="text-secondary">&#10007; El acceso administrativo está restringido exclusivamente al rol Administrador.</li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="TallerAutomotriz.Datos/TallerAutomotriz.Datos.csproj" />
+  <Project Path="TallerAutomotriz.Infraestructura/TallerAutomotriz.Infraestructura.csproj" />
+  <Project Path="TallerAutomotriz.Negocio/TallerAutomotriz.Negocio.csproj" />
+  <Project Path="TallerAutomotriz.Tests/TallerAutomotriz.Tests.csproj" />
+  <Project Path="TallerAutomotriz.Web/TallerAutomotriz.Web.csproj" />
+</Solution>

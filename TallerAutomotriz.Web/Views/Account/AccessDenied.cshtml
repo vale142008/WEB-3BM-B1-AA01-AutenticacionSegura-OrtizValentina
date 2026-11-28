@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "Acceso Denegado";
+}
+
+<div class="card auth-card shadow-sm border-danger-subtle">
+    <div class="card-body p-4 text-center">
+        <span class="badge bg-danger mb-3 px-3 py-2">HTTP 403 &bull; Acceso Denegado</span>
+        <h3 class="fw-bold text-danger mb-2">No tienes permisos suficientes</h3>
+        <p class="text-muted mb-4">
+            Esta sección está protegida en el servidor y requiere privilegios de <strong>Administrador</strong>.
+            Si consideras que es un error, contacta al administrador del taller.
+        </p>
+        <div class="d-flex justify-content-center gap-2">
+            <a asp-controller="Home" asp-action="PersonalArea" class="btn btn-primary">Volver al Área Personal</a>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Inicio</a>
+        </div>
+    </div>
+</div>

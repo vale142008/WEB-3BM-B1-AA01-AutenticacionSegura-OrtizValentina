@@ -1,0 +1,129 @@
+@using TallerAutomotriz.Datos.Constants
+@model TallerAutomotriz.Web.Models.Auth.AdminUsersViewModel
+@{
+    ViewData["Title"] = "Administración de Usuarios";
+}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
+    <div>
+        <h2 class="fw-bold mb-1">Panel Administrativo de Usuarios</h2>
+        <p class="text-muted mb-0">Gestión de roles y estado de cuentas (protegido con <code>[Authorize(Roles = "Administrador")]</code>).</p>
+    </div>
+    <span class="badge bg-warning text-dark px-3 py-2">Solo Administradores</span>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm text-center p-3">
+            <div class="text-muted small">Total usuarios</div>
+            <div class="fs-3 fw-bold">@Model.Summary.TotalUsuarios</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm text-center p-3">
+            <div class="text-muted small">Cuentas activas</div>
+            <div class="fs-3 fw-bold text-success">@Model.Summary.UsuariosActivos</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm text-center p-3">
+            <div class="text-muted small">Administradores</div>
+            <div class="fs-3 fw-bold text-warning">@Model.Summary.TotalAdministradores</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm text-center p-3">
+            <div class="text-muted small">Clientes</div>
+            <div class="fs-3 fw-bold text-primary">@Model.Summary.TotalClientes</div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Usuario</th>
+                        <th>Correo</th>
+                        <th>Rol actual</th>
+                        <th>Estado</th>
+                        <th>Cambiar rol</th>
+                        <th class="text-end">Acción de cuenta</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model.Users)
+                    {
+                        var isSelf = user.Id == Model.CurrentAdminId;
+                        <tr>
+                            <td>
+                                <div class="fw-semibold">@user.NombreCompleto</div>
+                                @if (isSelf)
+                                {
+                                    <span class="badge bg-secondary-subtle text-secondary">Tu cuenta actual</span>
+                                }
+                            </td>
+                            <td>@user.Email</td>
+                            <td>
+                                <span class="badge @(user.RolActual == RoleNames.Administrador ? "bg-warning text-dark" : "bg-primary")">
+                                    @user.RolActual
+                                </span>
+                            </td>
+                            <td>
+                                @if (!user.IsActive)
+                                {
+                                    <span class="badge bg-danger">Deshabilitada</span>
+                                }
+                                else if (user.IsLockedOut)
+                                {
+                                    <span class="badge bg-warning text-dark">Bloqueo temporal</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">Activa</span>
+                                }
+                            </td>
+                            <td>
+                                <form asp-action="ChangeRole" method="post" class="d-flex gap-2 align-items-center">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="targetUserId" value="@user.Id" />
+                                    <select name="newRole" class="form-select form-select-sm" style="width: 150px;"
+                                            disabled="@isSelf">
+                                        @foreach (var role in RoleNames.All)
+                                        {
+                                            <option value="@role" selected="@(user.RolActual == role)">@role</option>
+                                        }
+                                    </select>
+                                    <button type="submit" class="btn btn-outline-primary btn-sm" disabled="@isSelf">
+                                        Aplicar
+                                    </button>
+                                </form>
+                            </td>
+                            <td class="text-end">
+                                <form asp-action="ToggleStatus" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="targetUserId" value="@user.Id" />
+                                    <input type="hidden" name="activate" value="@(!user.IsActive)" />
+                                    @if (user.IsActive)
+                                    {
+                                        <button type="submit" class="btn btn-outline-danger btn-sm" disabled="@isSelf">
+                                            Deshabilitar
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit" class="btn btn-outline-success btn-sm">
+                                            Habilitar
+                                        </button>
+                                    }
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,83 @@
+﻿@using TallerAutomotriz.Datos.Constants
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<section class="hero-panel p-4 p-md-5 mb-4 shadow-sm">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+            <span class="badge bg-warning text-dark mb-2">Mantenimiento Automotriz &bull; Módulo de Seguridad</span>
+            <h1 class="display-6 fw-bold mb-3">Portal de Acceso Seguro para Taller Mecánico</h1>
+            <p class="lead text-light opacity-75 mb-4">
+                Plataforma de identidad construida con arquitectura de tres capas, ASP.NET Core Identity,
+                persistencia en SQL Server, sesiones mediante cookies seguras y recuperación real por correo electrónico.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="btn btn-accent px-4" asp-controller="Home" asp-action="PersonalArea">Ir a mi Área Personal</a>
+                    <a class="btn btn-outline-light px-4" asp-controller="Profile" asp-action="Index">Gestionar Perfil</a>
+                    @if (User.IsInRole(RoleNames.Administrador))
+                    {
+                        <a class="btn btn-warning text-dark fw-semibold px-4" asp-controller="AdminUsers" asp-action="Index">
+                            Panel de Administración
+                        </a>
+                    }
+                }
+                else
+                {
+                    <a class="btn btn-accent px-4" asp-controller="Account" asp-action="Login">Iniciar sesión</a>
+                    <a class="btn btn-outline-light px-4" asp-controller="Account" asp-action="Register">Crear cuenta de Cliente</a>
+                }
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="bg-dark bg-opacity-50 p-3 rounded-3 border border-secondary border-opacity-50 small">
+                <h6 class="fw-bold text-warning mb-2">Controles activos del módulo</h6>
+                <ul class="list-unstyled mb-0 vstack gap-1 text-light">
+                    <li>&#10003; Hash PBKDF2 con sal (PasswordHasher)</li>
+                    <li>&#10003; Bloqueo temporal tras 5 intentos fallidos</li>
+                    <li>&#10003; Cookies HttpOnly, Secure y SameSite=Lax</li>
+                    <li>&#10003; Tokens con vencimiento vía SMTP real</li>
+                    <li>&#10003; Autorización en servidor por roles</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card h-100 feature-card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title fw-bold">Rol Cliente</h5>
+                <p class="card-text text-muted small">
+                    Todo usuario registrado públicamente recibe el rol <strong>Cliente</strong>. Puede iniciar sesión,
+                    acceder a su área personal, consultar su perfil y actualizar su contraseña.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 feature-card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title fw-bold">Rol Administrador</h5>
+                <p class="card-text text-muted small">
+                    Administra cuentas del sistema, asigna roles y habilita o deshabilita accesos desde rutas
+                    protegidas en servidor con <code>[Authorize(Roles = "Administrador")]</code>.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 feature-card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title fw-bold">Recuperación Real</h5>
+                <p class="card-text text-muted small">
+                    Genera tokens de un solo uso con expiración limitada y los envía directamente al buzón real
+                    del usuario mediante MailKit y SMTP configurado fuera del repositorio.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,23 @@
+## .NET / Visual Studio / VS Code
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+publish/
+
+## Secretos y archivos locales sensibles
+secrets.json
+appsettings.Local.json
+appsettings.*.local.json
+.env
+*.pfx
+*.key
+
+## Logs y temporales
+*.log
+logs/

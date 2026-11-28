@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Registro de Uso de IA, Prompts y Fuentes - AA01</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #1e293b;
+            margin: 36px 44px;
+            line-height: 1.55;
+            font-size: 13px;
+        }
+        .header {
+            border-bottom: 3px solid #0f172a;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            font-size: 19px;
+            margin: 0 0 4px;
+            color: #0f172a;
+        }
+        .header p {
+            margin: 2px 0;
+            color: #475569;
+            font-size: 12px;
+        }
+        h2 {
+            font-size: 15px;
+            color: #0f172a;
+            border-left: 4px solid #ea580c;
+            padding-left: 10px;
+            margin-top: 22px;
+            margin-bottom: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            margin-bottom: 16px;
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 8px 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+        }
+        code {
+            background-color: #f1f5f9;
+            padding: 1px 4px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        ul, ol {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        .meta-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+        }
+        .meta-box p {
+            margin: 3px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>INSTITUTO SUPERIOR TECNOLÓGICO CORDILLERA — Carrera de Desarrollo de Software</h1>
+        <p>Programación Web I - Presencial | AA01 - ACTIVIDAD AUTÓNOMA</p>
+        <p><strong>Registro de Uso de IA, Prompts, Verificaciones y Fuentes Consultadas</strong></p>
+    </div>
+
+    <div class="meta-box">
+        <p><strong>Caso de estudio:</strong> Mantenimiento Automotriz — Módulo integral de autenticación y seguridad</p>
+        <p><strong>Estudiante:</strong> <em>[Completar Apellido y Nombre]</em> &nbsp;|&nbsp; <strong>Paralelo:</strong> <em>[3AM / 3BM / 3AN]</em></p>
+        <p><strong>Repositorio GitHub:</strong> <code>WEB-[NIVEL/PARALELO]-B1-AA01-AutenticacionSegura-[ApellidoNombre]</code></p>
+    </div>
+
+    <h2>1. Herramienta de IA Utilizada</h2>
+    <ul>
+        <li><strong>Herramienta:</strong> Antigravity (asistente de programación basado en Gemini, Google DeepMind).</li>
+        <li><strong>Uso aplicado:</strong> Apoyo en diseño de arquitectura lógica en tres capas, implementación base de ASP.NET Core MVC + ASP.NET Core Identity, configuración SMTP real con MailKit, pruebas automatizadas de integración y documentación técnica.</li>
+    </ul>
+
+    <h2>2. Prompts Empleados y Finalidad</h2>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 6%;">N.º</th>
+                <th style="width: 34%;">Prompt / Instrucción</th>
+                <th style="width: 30%;">Finalidad</th>
+                <th style="width: 30%;">Componentes apoyados</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td><em>"Implementar el módulo integral de autenticación y seguridad para Mantenimiento Automotriz cumpliendo todos los requisitos de AA01 en arquitectura de tres capas."</em></td>
+                <td>Estructurar la separación lógica en capas (Datos, Negocio, Infraestructura de correo y Presentación MVC) sin lógica de negocio ni consultas en controladores.</td>
+                <td><code>TallerAutomotriz.Datos</code>, <code>TallerAutomotriz.Negocio</code>, <code>TallerAutomotriz.Infraestructura</code>, <code>TallerAutomotriz.Web</code>.</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td><em>"Configurar .NET 10, SQL Server Express (.\SQLEXPRESS) y envío real de correos mediante SMTP con MailKit y User Secrets."</em></td>
+                <td>Asegurar persistencia con EF Core Identity, tokens con vencimiento y envío a buzón real sin exponer secretos en el repositorio.</td>
+                <td><code>ApplicationDbContext</code>, <code>SmtpEmailService</code>, <code>IdentityDataSeeder</code>, <code>appsettings.json</code>.</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td><em>"Crear pruebas automatizadas para verificar los 14 casos mínimos de prueba, scripts SQL y documentación de entrega."</em></td>
+                <td>Validar registro, login, bloqueo por intentos fallidos, recuperación con token de un solo uso, autorización por roles, cookies y antiforgery.</td>
+                <td><code>TallerAutomotriz.Tests</code>, <code>Database/*.sql</code>, <code>README.md</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>3. Correcciones y Verificaciones Propias Realizadas</h2>
+    <ol>
+        <li><strong>Corrección de API de MailKit 5.0.0:</strong> Durante la compilación inicial se detectó error <code>CS1503</code> en <code>SmtpClient.SendAsync</code>. Se verificó la firma actualizada de MailKit 5 y se incorporó <code>using MailKit;</code> para usar la extensión <code>IMailTransportExtensions.SendAsync</code>, logrando compilación sin errores ni advertencias.</li>
+        <li><strong>Ajuste de entorno HTTPS local para cookies seguras:</strong> Se priorizó el perfil <code>https</code> en <code>launchSettings.json</code> (<code>https://localhost:7056</code>) y en la fábrica de pruebas para validar el funcionamiento de cookies con <code>HttpOnly = true</code>, <code>SecurePolicy = Always</code> y <code>SameSite = Lax</code>.</li>
+        <li><strong>Validación de invalidación inmediata de sesiones y protección del último administrador:</strong> Se comprobó mediante pruebas automatizadas sobre SQL Server Express que deshabilitar o cambiar el rol de un usuario rota su <code>SecurityStamp</code> e invalida su cookie activa, y que el sistema rechaza deshabilitar o degradar al último administrador activo.</li>
+        <li><strong>Prueba en buzón real SMTP y navegador:</strong> <em>[Completar con captura/nota de prueba manual: proveedor SMTP configurado en User Secrets, recepción del enlace de recuperación sin exponer el token completo, y validación de pestañas/incógnito/Recordarme en el navegador].</em></li>
+    </ol>
+
+    <h2>4. Fuentes Consultadas (Documentación Oficial)</h2>
+    <ul>
+        <li>Microsoft Learn — <em>Introduction to Identity on ASP.NET Core</em>: https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity</li>
+        <li>Microsoft Learn — <em>Configure ASP.NET Core Identity</em>: https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity-configuration</li>
+        <li>Microsoft Learn — <em>Use cookie authentication without ASP.NET Core Identity / Cookie options</em>: https://learn.microsoft.com/en-us/aspnet/core/security/authentication/cookie</li>
+        <li>Microsoft Learn — <em>Safe storage of app secrets in development</em>: https://learn.microsoft.com/en-us/aspnet/core/security/app-secrets</li>
+        <li>Microsoft Learn — <em>Prevent Cross-Site Request Forgery (XSRF/CSRF)</em>: https://learn.microsoft.com/en-us/aspnet/core/security/anti-request-forgery</li>
+        <li>Microsoft Learn — <em>Role-based authorization in ASP.NET Core</em>: https://learn.microsoft.com/en-us/aspnet/core/security/authorization/roles</li>
+        <li>Documentación oficial de MailKit: https://github.com/jstedfast/MailKit</li>
+    </ul>
+</body>
+</html>

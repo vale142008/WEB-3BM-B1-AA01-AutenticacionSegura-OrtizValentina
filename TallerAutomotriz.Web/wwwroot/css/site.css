@@ -1,0 +1,57 @@
+html {
+  font-size: 15px;
+}
+
+.bg-workshop {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background-color: #ea580c;
+  color: #ffffff;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+.btn-accent {
+  background-color: #ea580c;
+  border-color: #ea580c;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+  background-color: #c2410c;
+  border-color: #c2410c;
+  color: #ffffff;
+}
+
+.auth-card {
+  max-width: 480px;
+  margin: 1.5rem auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.hero-panel {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  color: #ffffff;
+  border-radius: 14px;
+}
+
+.feature-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  transition: transform 0.15s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-2px);
+}
